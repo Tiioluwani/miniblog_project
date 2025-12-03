@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Mini Blog</title>
+    <style>
+        :root {
+            --bg: #f3f4f6;
+            --surface: #ffffff;
+            --accent: #2563eb;
+            --accent-soft: #dbeafe;
+            --text-main: #111827;
+            --text-muted: #6b7280;
+            --border-subtle: #e5e7eb;
+            --danger: #dc2626;
+            --radius-lg: 14px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+                sans-serif;
+            background: radial-gradient(circle at top, #e0f2fe, var(--bg) 55%);
+            color: var(--text-main);
+        }
+
+        .layout {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .site-header {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .header-inner {
+            max-width: 1040px;
+            margin: 0 auto;
+            padding: 0.9rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.5rem;
+        }
+
+        .brand {
+            display: flex;
+            flex-direction: column;
+            gap: 0.15rem;
+        }
+
+        .brand-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+        }
+
+        .brand-subtitle {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        nav {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            font-size: 0.9rem;
+            padding: 0.4rem 0.95rem;
+            border-radius: 999px;
+            color: var(--text-muted);
+            border: 1px solid transparent;
+        }
+
+        nav a:hover {
+            background: var(--accent-soft);
+            color: var(--accent);
+            border-color: var(--accent-soft);
+        }
+
+        .site-main {
+            flex: 1;
+        }
+
+        .main-inner {
+            max-width: 960px;
+            margin: 2rem auto 2.5rem;
+            padding: 0 1.5rem;
+        }
+
+        .surface {
+            background: var(--surface);
+            border-radius: var(--radius-lg);
+            box-shadow: 0 20px 45px rgba(15, 23, 42, 0.08);
+            padding: 1.75rem 1.8rem 2rem;
+        }
+
+        .page-title-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 1.25rem;
+        }
+
+        h1, h2, h3 {
+            margin: 0;
+        }
+
+        .page-title-row h2 {
+            font-size: 1.25rem;
+        }
+
+        .meta {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.45rem 1.1rem;
+            font-size: 0.9rem;
+            border-radius: 999px;
+            border: 1px solid transparent;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.15s ease, color 0.15s ease,
+                box-shadow 0.15s ease, transform 0.05s ease;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #ffffff;
+            box-shadow: 0 14px 30px rgba(37, 99, 235, 0.35);
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+            transform: translateY(-1px);
+        }
+
+        .btn-ghost {
+            background: #f9fafb;
+            color: var(--text-muted);
+            border-color: var(--border-subtle);
+        }
+
+        .btn-ghost:hover {
+            background: #eef2ff;
+        }
+
+        .btn-danger {
+            background: #fee2e2;
+            color: var(--danger);
+            border-color: #fecaca;
+        }
+
+        .btn-danger:hover {
+            background: #fecaca;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.18rem 0.6rem;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            background: #ecfdf3;
+            color: #166534;
+        }
+
+        .badge.badge--draft {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        /* Form controls */
+
+        input[type="text"],
+        textarea {
+            width: 100%;
+            padding: 0.5rem 0.6rem;
+            border-radius: 0.45rem;
+            border: 1px solid var(--border-subtle);
+            font-size: 0.95rem;
+            font-family: inherit;
+        }
+
+        textarea {
+            min-height: 180px;
+            resize: vertical;
+        }
+
+        input[type="text"]:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 1px var(--accent-soft);
+        }
+
+        input[type="checkbox"] {
+            width: 1rem;
+            height: 1rem;
+        }
+
+        label {
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .site-footer {
+            border-top: 1px solid var(--border-subtle);
+            background: rgba(255, 255, 255, 0.96);
+        }
+
+        .footer-inner {
+            max-width: 1040px;
+            margin: 0 auto;
+            padding: 0.7rem 1.5rem;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-align: right;
+        }
+
+        @media (max-width: 640px) {
+            .header-inner {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.6rem;
+            }
+
+            .surface {
+                padding: 1.3rem 1.2rem 1.6rem;
+            }
+
+            .main-inner {
+                margin-top: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="layout">
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="brand">
+                <div class="brand-title">Mini Blog</div>
+                <div class="brand-subtitle">
+                    A tiny Django + DRF project to learn full-stack basics.
+                </div>
+            </div>
+            <nav>
+                {% if user.is_authenticated %}
+                    <a href="{% url 'post_list' %}">Home</a>
+                    <a href="{% url 'post_create' %}">New Post</a>
+                    <a href="{% url 'draft_post_list' %}">Drafts</a>
+                    <form action="{% url 'logout' %}" method="post" style="display:inline;">
+                        {% csrf_token %}
+                        <button type="submit"
+                                class="btn btn-ghost"
+                                style="border:none; background:none; padding:0.4rem 0.95rem; cursor:pointer;">
+                            Log out
+                         </button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'login' %}">Log in</a>
+                    <a href="{% url 'signup' %}">Sign up</a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+
+    <main class="site-main">
+        <div class="main-inner">
+            <div class="surface">
+                {% block content %}{% endblock %}
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            Built with Django for learning purposes.
+        </div>
+    </footer>
+</div>
+</body>
+</html>

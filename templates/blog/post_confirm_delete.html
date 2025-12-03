@@ -1,0 +1,28 @@
+{% extends "blog/base.html" %}
+
+{% block content %}
+<div class="page-title-row">
+    <h2>Delete post</h2>
+</div>
+
+<div style="
+    margin-top: 1rem;
+    padding: 1rem 1.1rem;
+    border-radius: 12px;
+    border: 1px solid #fee2e2;
+    background: #fef2f2;
+">
+    <p style="margin: 0 0 0.75rem;">
+        Are you sure you want to delete
+        <strong>{{ object.title }}</strong>?
+    </p>
+
+    <form method="post" style="display: flex; gap: 0.5rem; align-items: center;">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Yes, delete</button>
+        <a href="{% url 'post_detail' slug=object.slug %}" class="btn btn-ghost">
+            Cancel
+        </a>
+    </form>
+</div>
+{% endblock %}

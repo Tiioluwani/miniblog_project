@@ -1,0 +1,42 @@
+{% extends "blog/base.html" %}
+
+{% block content %}
+<div class="page-title-row">
+    <h2>Sign up</h2>
+</div>
+
+<form method="post" style="max-width: 420px;">
+    {% csrf_token %}
+
+    {% if form.non_field_errors %}
+        <div style="
+            margin-bottom: 1rem;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            background: #fef2f2;
+            color: #b91c1c;
+            font-size: 0.9rem;
+        ">
+            {{ form.non_field_errors }}
+        </div>
+    {% endif %}
+
+    {% for field in form %}
+        <div style="margin-bottom: 1rem;">
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            <div style="margin-top: 0.25rem;">
+                {{ field }}
+            </div>
+            {% for error in field.errors %}
+                <p style="color: #b91c1c; font-size: 0.8rem; margin: 0.15rem 0 0;">
+                    {{ error }}
+                </p>
+            {% endfor %}
+        </div>
+    {% endfor %}
+
+    <div style="margin-top: 1.2rem;">
+        <button type="submit" class="btn btn-primary">Create account</button>
+    </div>
+</form>
+{% endblock %}

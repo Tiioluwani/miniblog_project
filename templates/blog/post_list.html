@@ -1,0 +1,70 @@
+{% extends "blog/base.html" %}
+
+{% block content %}
+<div class="page-title-row">
+    <h2>Recent posts</h2>
+    <a href="{% url 'post_create' %}" class="btn btn-primary">Write a post</a>
+</div>
+<p class="meta">
+    This page renders server side with Django templates. The same data
+    is also available as JSON at <code>/api/posts/</code>.
+</p>
+
+{% if posts %}
+    <div style="margin-top: 1.25rem; display: grid; gap: 1rem;">
+        {% for post in posts %}
+            <article style="
+                padding: 1rem 1.1rem;
+                border-radius: 12px;
+                border: 1px solid #e5e7eb;
+                background: #f9fafb;
+            ">
+                <header style="
+                    display: flex;
+                    justify-content: space-between;
+                    gap: 0.75rem;
+                    align-items: center;
+                    margin-bottom: 0.35rem;
+                ">
+                    <h3 style="font-size: 1.05rem; margin: 0;">
+                        <a href="{% url 'post_detail' slug=post.slug %}"
+                           style="text-decoration: none; color: #111827;">
+                            {{ post.title }}
+                        </a>
+                    </h3>
+                    {% if post.published %}
+                        <span class="badge">Published</span>
+                    {% else %}
+                        <span class="badge badge--draft">Draft</span>
+                    {% endif %}
+                </header>
+                <p class="meta">
+                    {{ post.created_at|date:"Y-m-d H:i" }}
+                </p>
+                <p style="margin: 0.4rem 0 0.75rem;">
+                    {{ post.content|truncatewords:30 }}
+                </p>
+                <div style="display: flex; gap: 0.5rem;">
+                    <a href="{% url 'post_detail' slug=post.slug %}" class="btn btn-ghost">
+                        Read post
+                    </a>
+                    <a href="{% url 'post_delete' slug=post.slug %}" class="btn btn-danger">
+                        Delete
+                    </a>
+                </div>
+            </article>
+        {% endfor %}
+    </div>
+{% else %}
+    <div style="
+        margin-top: 1.25rem;
+        padding: 1.25rem 1.1rem;
+        border-radius: 12px;
+        border: 1px dashed #e5e7eb;
+        background: #f9fafb;
+    ">
+        <p style="margin: 0 0 0.5rem;">No posts yet.</p>
+        <a href="{% url 'post_create' %}" class="btn btn-primary">Create the first post</a>
+    </div>
+{% endif %}
+{% endblock %}

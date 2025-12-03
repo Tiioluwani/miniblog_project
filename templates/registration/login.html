@@ -1,0 +1,45 @@
+{% extends "blog/base.html" %}
+
+{% block content %}
+<div class="page-title-row">
+    <h2>Log in</h2>
+</div>
+
+<form method="post" style="max-width: 400px;">
+    {% csrf_token %}
+
+    {% if form.errors %}
+        <div style="
+            margin-bottom: 1rem;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            background: #fef2f2;
+            color: #b91c1c;
+            font-size: 0.9rem;
+        ">
+            Please check your username and password and try again.
+        </div>
+    {% endif %}
+
+    <div style="margin-bottom: 1rem;">
+        <label for="{{ form.username.id_for_label }}">Username</label>
+        <div style="margin-top: 0.25rem;">
+            {{ form.username }}
+        </div>
+    </div>
+
+    <div style="margin-bottom: 1rem;">
+        <label for="{{ form.password.id_for_label }}">Password</label>
+        <div style="margin-top: 0.25rem;">
+            {{ form.password }}
+        </div>
+    </div>
+
+    <div style="margin-top: 1.2rem; display: flex; gap: 0.6rem; align-items: center;">
+        <button type="submit" class="btn btn-primary">Log in</button>
+        <span class="meta">
+            or <a href="{% url 'signup' %}">create an account</a>
+        </span>
+    </div>
+</form>
+{% endblock %}

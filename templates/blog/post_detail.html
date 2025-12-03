@@ -1,0 +1,27 @@
+{% extends "blog/base.html" %}
+
+{% block content %}
+<div class="page-title-row">
+    <div>
+        <h2>{{ post.title }}</h2>
+        <p class="meta">
+            Published {{ post.created_at|date:"Y-m-d H:i" }}
+            {% if post.updated_at and post.updated_at != post.created_at %}
+                · Updated {{ post.updated_at|date:"Y-m-d H:i" }}
+            {% endif %}
+        </p>
+    </div>
+    <div style="display: flex; gap: 0.5rem;">
+        <a href="{% url 'post_update' slug=post.slug %}" class="btn btn-ghost">Edit</a>
+        <a href="{% url 'post_delete' slug=post.slug %}" class="btn btn-danger">Delete</a>
+    </div>
+</div>
+
+<article style="margin-top: 1rem; line-height: 1.7;">
+    <p>{{ post.content|linebreaks }}</p>
+</article>
+
+<div style="margin-top: 1.5rem;">
+    <a href="{% url 'post_list' %}" class="btn btn-ghost">Back to posts</a>
+</div>
+{% endblock %}
