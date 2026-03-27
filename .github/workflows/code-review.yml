@@ -1,0 +1,59 @@
+# .github/workflows/code-review.yml
+#
+# Runs the AI Code Review Agent automatically whenever a pull request
+# is opened, updated (new commits pushed), or reopened.
+#
+# Required repository secret:
+#   MINIMAX_API_KEY  — your MiniMax API key
+#                      (Settings → Secrets and variables → Actions → New secret)
+#
+# The GITHUB_TOKEN secret is provided automatically by GitHub Actions —
+# no configuration needed.
+
+name: AI Code Review
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+# Grant the workflow just enough permission to read the repo and write
+# pull-request comments. No other permissions are required.
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  review:
+    name: Review PR with MiniMax-M2.5
+    runs-on: ubuntu-latest
+
+    steps:
+      # ── Checkout ──────────────────────────────────────────────────────────
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # ── Python ────────────────────────────────────────────────────────────
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+
+      # ── GitHub MCP server ─────────────────────────────────────────────────
+      # Pull the image in a separate step so any pull failures produce a
+      # clear error before the review step starts.
+      - name: Pull GitHub MCP server image
+        run: docker pull ghcr.io/github/github-mcp-server
+
+      # ── Run the agent ─────────────────────────────────────────────────────
+      - name: Run AI code review
+        env:
+          # MINIMAX_API_KEY must be added as a repository secret.
+          MINIMAX_API_KEY: ${{ secrets.MINIMAX_API_KEY }}
+          # GITHUB_TOKEN is provided automatically — no secret needed.
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python main.py "${{ github.event.pull_request.html_url }}"
