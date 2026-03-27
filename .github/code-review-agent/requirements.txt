@@ -1,0 +1,12 @@
+# Core AI framework — Agent abstraction, structured output, and MCP toolset support.
+# pydantic-ai bundles pydantic, openai, and mcp as sub-dependencies.
+pydantic-ai>=0.2.0
+
+# Pydantic v2 — data validation and output schema definitions
+pydantic>=2.7.0
+
+# MCP Python SDK — stdio transport for talking to the GitHub MCP server
+mcp>=1.0.0
+
+# Loads MINIMAX_API_KEY (and optional GITHUB_TOKEN) from .env files
+python-dotenv>=1.0.0
