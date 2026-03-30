@@ -13,11 +13,14 @@ from django.contrib.auth import login as auth_login
 
 from .models import Post
 
+POSTS_PER_PAGE = 5
+
 
 class PostListView(LoginRequiredMixin, ListView):
     model = Post
     template_name = "blog/post_list.html"
     context_object_name = "posts"
+    paginate_by = POSTS_PER_PAGE
 
     def get_queryset(self):
         return Post.objects.filter(published=True)
@@ -62,6 +65,7 @@ class PostDeleteView(LoginRequiredMixin, DeleteView):
     slug_field = "slug"
     slug_url_kwarg = "slug"
     success_url = reverse_lazy("post_list")
+
 
 class SignUpView(CreateView):
     form_class = UserCreationForm
