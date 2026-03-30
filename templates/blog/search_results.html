@@ -1,0 +1,37 @@
+{% extends "blog/base.html" %}
+
+{% block content %}
+<div class="page-title-row">
+    <h2>Search Results</h2>
+</div>
+
+<form method="get" action="{% url 'search' %}" style="margin-bottom: 1.5rem;">
+    <div style="display: flex; gap: 0.5rem;">
+        <input type="text" name="q" value="{{ query }}" placeholder="Search posts..."
+               style="flex: 1; padding: 0.5rem 0.75rem; border-radius: 8px; border: 1px solid #e5e7eb;">
+        <button type="submit" class="btn btn-primary">Search</button>
+    </div>
+</form>
+
+{% if query %}
+    {% if results %}
+        <p class="meta">{{ results|length }} result(s) for "{{ query }}"</p>
+        <div style="margin-top: 1rem; display: grid; gap: 1rem;">
+            {% for post in results %}
+                <article style="
+                    padding: 1rem 1.1rem;
+                    border-radius: 12px;
+                    border: 1px solid #e5e7eb;
+                    background: #f9fafb;
+                ">
+                    <h3 style="margin: 0 0 0.35rem;">{{ post.title }}</h3>
+                    <p class="meta">{{ post.created_at }}</p>
+                    <p style="margin: 0.4rem 0 0;">{{ post.content|truncatewords:30 }}</p>
+                </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="meta">No posts found for "{{ query }}".</p>
+    {% endif %}
+{% endif %}
+{% endblock %}
