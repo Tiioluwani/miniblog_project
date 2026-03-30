@@ -55,6 +55,47 @@
             </article>
         {% endfor %}
     </div>
+
+    {% if is_paginated %}
+    <nav aria-label="Post pagination" style="
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 0.5rem;
+        margin-top: 2rem;
+    ">
+        {% if page_obj.has_previous %}
+            <a href="?page=1" class="btn btn-ghost" aria-label="First page">&laquo; First</a>
+            <a href="?page={{ page_obj.previous_page_number }}" class="btn btn-ghost" aria-label="Previous page">
+                &lsaquo; Prev
+            </a>
+        {% endif %}
+
+        <span style="
+            padding: 0.4rem 0.85rem;
+            border-radius: 8px;
+            background: #f3f4f6;
+            font-size: 0.875rem;
+            color: #374151;
+        ">
+            Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+        </span>
+
+        {% if page_obj.has_next %}
+            <a href="?page={{ page_obj.next_page_number }}" class="btn btn-ghost" aria-label="Next page">
+                Next &rsaquo;
+            </a>
+            <a href="?page={{ page_obj.paginator.num_pages }}" class="btn btn-ghost" aria-label="Last page">
+                Last &raquo;
+            </a>
+        {% endif %}
+    </nav>
+    <p class="meta" style="text-align: center; margin-top: 0.5rem;">
+        Showing {{ page_obj.start_index }}&#8211;{{ page_obj.end_index }}
+        of {{ page_obj.paginator.count }} post{{ page_obj.paginator.count|pluralize }}
+    </p>
+    {% endif %}
+
 {% else %}
     <div style="
         margin-top: 1.25rem;
